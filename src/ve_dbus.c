@@ -92,19 +92,21 @@ static ve_dbus_path_t dbus_paths[] = {
     { "/StatusCode", DBUS_TYPE_UINT32, 0 },
     { "/Role", DBUS_TYPE_STRING, 0, "pvinverter" },
 
-    { "/Pv/0/V", DBUS_TYPE_DOUBLE, 0 },
+    { "/Pv/0/V", DBUS_TYPE_DOUBLE, 0, .zero_on_loss = true  },
 
     { "/NrOfPhases", DBUS_TYPE_UINT32, 1 },
     { "/NrOfTrackers", DBUS_TYPE_UINT32, 1 },
-    { "/Ac/Frequency", DBUS_TYPE_DOUBLE, 0 },
+    { "/Ac/Frequency", DBUS_TYPE_DOUBLE, 0, .zero_on_loss = true  },
 
-    { "/Ac/L1/Power", DBUS_TYPE_UINT32, 0 },
-    { "/Ac/L1/Current", DBUS_TYPE_DOUBLE, 0 },
-    { "/Ac/L1/Voltage", DBUS_TYPE_DOUBLE, 0 },
     { "/Ac/L1/Energy/Forward", DBUS_TYPE_UINT32, 0 },
+    { "/Ac/L1/Power", DBUS_TYPE_UINT32, 0, .zero_on_loss = true  },
+    { "/Ac/L1/Current", DBUS_TYPE_DOUBLE, 0, .zero_on_loss = true  },
+    { "/Ac/L1/Voltage", DBUS_TYPE_DOUBLE, 0, .zero_on_loss = true  },
+    //{ "/Ac/L1/Energy/Reverse", DBUS_TYPE_DOUBLE, 0 },
+    //{ "/Ac/Energy/Reverse", DBUS_TYPE_DOUBLE, 0 },
 
     { "/Ac/Energy/Forward", DBUS_TYPE_UINT32, 0 },
-    { "/Ac/Power", DBUS_TYPE_UINT32, 0 },
+    { "/Ac/Power", DBUS_TYPE_UINT32, 0, .zero_on_loss = true },
 
     /*{ "/Ac/L2/Power", DBUS_TYPE_UINT32, 0 },
     { "/Ac/L2/Current", DBUS_TYPE_DOUBLE, 0 },
@@ -116,7 +118,7 @@ static ve_dbus_path_t dbus_paths[] = {
     //{ "/Ac/Voltage", DBUS_TYPE_DOUBLE, 0 },
     //{ "/Ac/Current", DBUS_TYPE_DOUBLE, 0 },
     { "/Ac/MaxPower", DBUS_TYPE_UINT32, 3800 },
-    { "/Ac/Position", DBUS_TYPE_UINT32, 0 },
+
     //{ "/Ac/StatusCode", DBUS_TYPE_UINT32, 7 },
     { "/UpdateIndex", DBUS_TYPE_UINT32, 0 }
 };
