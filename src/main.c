@@ -294,9 +294,12 @@ bool fetch_device_data(yasdi_device_descriptor_t* descriptor, TChanType channel_
                 {
                     if (channel->dbus_ptrs[k] != NULL)
                     {
-                        strcpy(channel->dbus_ptrs[k]->output_str, "");
-                        channel->dbus_ptrs[k]->output_dec = 0;
-                        channel->dbus_ptrs[k]->output_uint = 0;
+                        if (channel->dbus_ptrs[k]->zero_on_loss)
+                        {
+                            strcpy(channel->dbus_ptrs[k]->output_str, "");
+                            channel->dbus_ptrs[k]->output_dec = 0;
+                            channel->dbus_ptrs[k]->output_uint = 0;
+                        }
                     }
                 }
                 channel->has_timed_out = true;

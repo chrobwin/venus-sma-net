@@ -28,6 +28,7 @@ typedef struct
     uint32_t output_uint;
     char* output_str;
     uint16_t id;            // assigned at startup
+    bool zero_on_loss;
 } ve_dbus_path_t;
 
 typedef struct 
