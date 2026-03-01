@@ -90,6 +90,7 @@ static ve_dbus_path_t dbus_paths[] = {
     { "/ErrorCode", DBUS_TYPE_UINT32, 0 },
     { "/Position", DBUS_TYPE_UINT32, 0 },
     { "/StatusCode", DBUS_TYPE_UINT32, 0 },
+    { "/Role", DBUS_TYPE_STRING, 0, "pvinverter" },
 
     { "/Pv/0/V", DBUS_TYPE_DOUBLE, 0 },
 
